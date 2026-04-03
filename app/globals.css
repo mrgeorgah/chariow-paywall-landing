@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base : cohérent avec Tailwind (évite d’écraser les utilitaires avec des règles `body` hors @layer) */
+@layer base {
+  /**
+   * Typographie : Sora (corps), Epilogue (titres via `.font-heading` / classes `ds-*` titre).
+   */
+  html {
+    @apply h-full scroll-smooth font-sans antialiased;
+  }
+
+  body {
+    @apply min-h-full min-h-[100dvh] overflow-x-hidden bg-zinc-50 text-base font-normal leading-relaxed text-zinc-950 antialiased;
+    /* Encoche / indicateur d’accueil (mobile) */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  /** Défilement logos paiement (CSS explicite, boucle sans couture) */
+  @keyframes pay-marquee-shift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .marquee-pay-track {
+    width: max-content;
+    backface-visibility: hidden;
+  }
+
+  .marquee-pay-a {
+    animation: pay-marquee-shift 42s linear infinite;
+  }
+
+  .marquee-pay-b {
+    animation: pay-marquee-shift 50s linear infinite reverse;
+  }
+
+  /** Défilement vertical (mobile : bandeau moyens de paiement) */
+  @keyframes pay-marquee-y-shift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, -50%, 0);
+    }
+  }
+
+  .marquee-pay-track-y {
+    width: 100%;
+    backface-visibility: hidden;
+  }
+
+  .marquee-pay-y {
+    animation: pay-marquee-y-shift 52s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-pay-a,
+    .marquee-pay-b,
+    .marquee-pay-y {
+      animation: none;
+    }
+  }
+
+  @keyframes float-mockup {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float-mockup {
+    animation: float-mockup 6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-mockup {
+      animation: none;
+    }
+  }
+
+  .fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .fade-in-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in-on-scroll,
+    .fade-in-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  /**
+   * Design system Chariow Paywall (préfixes ds-, réutilisés sur tout le site).
+   * En-têtes intérieurs : `PageHeroShell` (dégradé surface-page + grille légère),
+   * aligné avec la page Documentation.
+   */
+  .ds-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500;
+  }
+
+  /** Hero landing : taille fluide sur très petits écrans */
+  .ds-heading-hero {
+    @apply text-[clamp(1.75rem,5.5vw+0.5rem,3rem)] font-bold leading-[1.12] tracking-tight text-zinc-950 xs:text-[clamp(2rem,4vw+0.75rem,3rem)] sm:text-[clamp(2.25rem,3.5vw+1rem,3rem)] md:leading-[1.15];
+  }
+
+  /** H1 pages intérieures */
+  .ds-heading-page {
+    @apply text-[clamp(1.625rem,4vw+0.5rem,2.25rem)] font-bold tracking-tight text-zinc-950 sm:text-[clamp(2rem,2.5vw+1rem,2.5rem)];
+  }
+
+  .ds-section-title {
+    @apply text-[clamp(1.375rem,3vw+0.5rem,1.875rem)] font-bold tracking-tight text-zinc-950 sm:text-3xl;
+  }
+
+  .ds-section-title-xl {
+    @apply text-[clamp(1.625rem,3.5vw+0.5rem,2.25rem)] font-bold leading-[1.15] tracking-tight text-zinc-950 sm:text-4xl;
+  }
+
+  /** Titres de blocs (doc, liste fonctionnalités) */
+  .ds-heading-block {
+    @apply font-heading text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl;
+  }
+
+  /** Titres de cartes / lignes de grille */
+  .ds-card-title {
+    @apply text-sm font-semibold leading-snug tracking-tight text-zinc-950 sm:text-base;
+  }
+
+  .ds-lead {
+    @apply text-sm leading-relaxed text-zinc-600 sm:text-base;
+  }
+
+  /** Grands numéros d’étapes (sans font-mono) */
+  /** Numéros d’étapes (fond sombre) */
+  .ds-step-num {
+    @apply mb-4 block font-sans text-[2.75rem] font-bold leading-none tracking-tight tabular-nums sm:text-[3.5rem];
+  }
+
+  /** Numéros de liste (fond clair, discret) */
+  .ds-index-num {
+    @apply font-sans text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl;
+  }
+
+  /** Pastille type hero / page produit (point jaune optionnel à l’intérieur) */
+  .ds-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50/90 px-3 py-1.5 text-xs font-medium text-zinc-600;
+  }
+
+  /** Carte blanche (rayon `rounded-card` du thème, aligné blocs premium). */
+  .ds-card {
+    @apply rounded-card bg-white shadow-card ring-1 ring-zinc-200/90;
+  }
+
+  /** Liens soulignés discrets (secondaires) */
+  .ds-link-muted {
+    @apply font-medium text-zinc-600 underline decoration-zinc-300 underline-offset-2 transition hover:text-zinc-900 hover:decoration-brand/50;
+  }
+
+  /**
+   * Liens d’accent (palette zinc + brand, pas de couleur hors charte).
+   * Souligné : CTA texte secondaire ; bare : ligne avec flèche.
+   */
+  .ds-link-accent {
+    @apply font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-2 transition hover:text-brand-foreground hover:decoration-brand;
+  }
+
+  .ds-link-accent-bare {
+    @apply inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 transition hover:text-brand;
+  }
+
+  /** Rythme vertical des bandeaux (remplace des py-* dispersés). */
+  .ds-section-y-tight {
+    @apply py-12 sm:py-16;
+  }
+
+  .ds-section-y {
+    @apply py-14 sm:py-16;
+  }
+
+  .ds-section-y-loose {
+    @apply py-20 sm:py-24;
+  }
+
+  .ds-section-y-xl {
+    @apply py-24 sm:py-28;
+  }
+
+  .ds-section-y-2xl {
+    @apply py-24 sm:py-32;
+  }
+
+  /** Champs formulaires (text-base sur mobile : évite le zoom iOS au focus) */
+  .ds-input {
+    @apply mt-1.5 w-full min-w-0 rounded-xl border border-zinc-200 bg-zinc-50/50 px-3 py-2.5 text-base text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-zinc-300 focus:bg-white focus:ring-2 focus:ring-zinc-200/90 sm:text-sm;
+  }
+
+  /** Grille type Loops : neutre, très légère */
+  .bg-grid-soft {
+    background-image:
+      linear-gradient(to right, rgb(24 24 27 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(24 24 27 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .doc-article {
+    @apply text-ds-prose leading-relaxed text-zinc-600;
+  }
+
+  .doc-article h2 {
+    @apply text-zinc-950;
+  }
+}
