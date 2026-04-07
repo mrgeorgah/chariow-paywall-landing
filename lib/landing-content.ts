@@ -4,9 +4,9 @@ import { productFaqItems } from "./faq-data";
 import { paymentMethodsMarketingList } from "./site";
 
 export const landingHero = {
-  kicker: "Plugin Paywall WordPress · Paiement mobile money",
+  kicker: "Plugin WordPress · Mobile Money & Carte bancaire",
   title: "Monétisez vos contenus. Fidélisez vos lecteurs.",
-  description: `Chariow Paywall vous permet de restreindre l’accès à vos articles et d’encaisser par paiement mobile ${paymentMethodsMarketingList} ou carte bancaire. Gérez vos abonnés, suivez vos revenus et automatisez tout depuis WordPress.`,
+  description: `Chariow Paywall vous permet de restreindre l’accès à vos articles et d’encaisser par paiement mobile ${paymentMethodsMarketingList} ou carte bancaire. Gérez vos abonnés, suivez vos statistiques et automatisez tout depuis WordPress.`,
   ctaPrimary: "Télécharger gratuitement",
   ctaSecondary: "Voir la documentation",
 };
@@ -22,7 +22,7 @@ export const landingWhy = {
     {
       num: "01",
       title: "Toutes les méthodes de paiement, déjà incluses.",
-      body: "Paiement mobile, carte bancaire, vos lecteurs paient dans leur moyen local. Vous encaissez sans vous soucier de rien.",
+      body: "Paiement mobile, carte bancaire — vos lecteurs paient avec leur moyen de paiement habituel. Vous encaissez sans vous soucier de rien.",
     },
     {
       num: "02",
@@ -75,11 +75,11 @@ export const landingHow = {
   steps: [
     {
       title: "Installez le plugin",
-      body: "Téléchargez depuis WordPress.org ou recherchez « Chariow Paywall » dans Extensions. Activez en un clic.",
+      body: "Téléchargez le fichier ZIP et installez-le via Extensions → Téléverser une extension. Activez en un clic.",
     },
     {
       title: "Connectez Chariow",
-      body: "Renseignez votre clé API dans Paramètres. Importez vos produits Licence en un clic.",
+      body: "Renseignez votre clé API dans Configuration → Connexion API. Importez vos produits Licence en un clic.",
     },
     {
       title: "Protégez vos articles",
@@ -102,7 +102,7 @@ export const landingPayments = {
 };
 
 export const landingSocialProof = {
-  kicker: "Ils nous font confiance",
+  kicker: "Déjà en production",
   title: "Des éditeurs qui ont choisi de monétiser leur contenu.",
   description:
     "Médias, blogs et sites d’actualité utilisent Chariow Paywall pour proposer leurs meilleurs articles en accès payant, avec un parcours d’abonnement fluide pour leurs lecteurs.",
@@ -137,7 +137,7 @@ export const landingFaq = {
 export const landingCta = {
   title: "Prêt à monétiser vos contenus ?",
   description:
-    "Rejoignez les éditeurs qui ont transformé leur audience en revenus récurrents.",
+    "Commencez à monétiser vos contenus dès aujourd'hui, sans dépendance technique.",
   ctaPrimary: "Commencer à monétiser",
   ctaSecondary: "Créer un compte Chariow",
 };

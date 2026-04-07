@@ -291,11 +291,11 @@ export const docSections: DocSection[] = [
     codeExamples: [
       {
         title: "Exemples indicatifs (attributs selon l’écran Chariow Paywall, Aide)",
-        code: `[chariow_subscription product_id="prd_xxx"]
+        code: `[cwp_subscribe product_id="prd_xxx"]
 
-[chariow_status]
+[cwp_status]
 
-[chariow_button product_id="prd_xxx" label="S’abonner"]`,
+[cwp_button product_id="prd_xxx" label="S’abonner"]`,
       },
     ],
     paragraphs: [

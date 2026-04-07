@@ -16,11 +16,11 @@ export const productFaqItems: FaqItem[] = [
   },
   {
     q: "Puis-je proposer plusieurs offres d’abonnement ?",
-    a: "Oui. Créez plusieurs produits Licence dans Chariow, importez-les en un clic et associez-les librement à vos articles selon votre tarification.",
+    a: "Oui. Créez plusieurs produits Licence dans Chariow (mensuel, annuel…) et importez-les en un clic. Tout abonné actif accède à l'ensemble de vos contenus premium, quelle que soit l'offre souscrite.",
   },
   {
     q: "Quels moyens de paiement sont disponibles pour mes lecteurs ?",
-    a: `Tous ceux activés sur votre compte Chariow. Paiement mobile ${paymentMethodsMarketingList}, cartes bancaires et plus encore. Aucune configuration requise de votre côté.`,
+    a: `Tous les moyens de paiement disponibles via Chariow selon votre pays — Mobile Money ${paymentMethodsMarketingList}, cartes bancaires et plus encore. Ils sont automatiquement proposés à vos lecteurs, sans aucune configuration de votre côté.`,
   },
   {
     q: "Comment est gérée l’expiration d’un abonnement ?",
@@ -64,7 +64,7 @@ export const documentationFaqItems: FaqItem[] = [
   },
   {
     q: "Plusieurs offres (mensuel / annuel) ?",
-    a: "Créez plusieurs produits Licence sur Chariow, synchronisez-les, puis assignez un produit par article dans l’éditeur.",
+    a: "Créez plusieurs produits Licence sur Chariow (mensuel, annuel…) et synchronisez-les. Vous pouvez assigner un produit par article pour afficher le bon bloc d’abonnement — tout abonné actif accède à l’ensemble des contenus premium.",
   },
   {
     q: "Les emails ne partent pas ?",

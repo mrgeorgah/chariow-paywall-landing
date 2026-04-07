@@ -59,7 +59,7 @@ export function SocialProofSection() {
           <div className="ds-card flex flex-col items-center justify-center px-10 py-8 sm:min-w-[14rem]">
             <Image
               src={landingSocialProof.featuredLogo.src}
-              alt=""
+              alt={landingSocialProof.featuredLogo.name}
               width={160}
               height={44}
               className="h-10 w-auto max-w-[10rem] object-contain opacity-95"

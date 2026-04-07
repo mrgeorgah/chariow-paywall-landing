@@ -3,6 +3,7 @@ import { SocialFooterLinks } from "@/components/social-icons";
 import { mainNavItems, wpPluginUrl } from "@/lib/site-nav";
 import {
   linkedInUrl,
+  siteDescription,
   siteName,
   supportEmail,
   twitterHandle,
@@ -14,11 +15,9 @@ export function SiteFooter() {
     <footer className="bg-zinc-950 px-4 pb-10 pt-14 text-zinc-400 sm:px-6 sm:pt-16">
       <div className="mx-auto grid max-w-content grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-16">
         <div className="min-w-0">
-          <p className="mb-4 font-semibold text-white">Chariow Paywall for WP</p>
+          <p className="mb-4 font-semibold text-white">{siteName}</p>
           <p className="max-w-prose text-ds-caption leading-relaxed sm:max-w-sm">
-            Le plugin paywall WordPress qui transforme vos articles en revenus. Acceptez les
-            paiements mobiles (MTN MoMo, Orange Money, Wave…) et les cartes bancaires, gérez vos
-            abonnés et automatisez l’accès à vos contenus premium depuis WordPress.
+            {siteDescription}
           </p>
           <SocialFooterLinks
             xUrl={xUrl}

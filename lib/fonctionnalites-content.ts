@@ -70,7 +70,7 @@ export const fonctionnalitesItems: readonly {
   },
   {
     title: "Statistiques",
-    body: "Visualisez en temps réel vos abonnés actifs, vos revenus estimés et l’ensemble des événements reçus depuis Chariow. Exportez tout en CSV par période.",
+    body: "Visualisez en temps réel vos abonnés actifs, vos indicateurs clés et l’ensemble des événements reçus depuis Chariow. Exportez tout en CSV par période.",
     Icon: IconStatistiques,
   },
 ];
