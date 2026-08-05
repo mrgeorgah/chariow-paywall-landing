@@ -3,7 +3,11 @@ import { docSections, DOC_NAV_GROUPS } from "@/content/doc-data";
 
 function navTitle(sectionId: string) {
   const s = docSections.find((x) => x.id === sectionId);
-  return s?.title.replace(/^\d+\.\s*/, "") ?? sectionId;
+  return (
+    s?.title
+      .replace(/^Étape\s+\d+\s*:\s*/i, "")
+      .replace(/^\d+\.\s*/, "") ?? sectionId
+  );
 }
 
 export function DocumentationSidebar() {

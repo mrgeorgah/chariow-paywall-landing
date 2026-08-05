@@ -63,7 +63,7 @@ Tu peux remplacer ces fichiers en gardant les mêmes noms, ou adapter les chemin
 |-----|--------|
 | `/` | Accueil : valeur produit, paiements, grille de points forts |
 | `/fonctionnalités` | Liste détaillée des capacités du plugin |
-| `/documentation` | Guide (étapes Chariow, API, Pulse, shortcodes, FAQ). Texte dérivé de l’aide du plugin, sans modifier le dépôt plugin |
+| `/documentation` | Guide aligné sur DOCUMENTATION.md du plugin (v1.0.2) : 6 étapes, shortcodes, e-mails, abonnés, développeurs, confidentialité, FAQ |
 | `/support` | Contacts et liens utiles |
 
 ## Structure

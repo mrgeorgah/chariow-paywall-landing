@@ -9,12 +9,12 @@ import {
   SiteCtaRow,
   SiteCtaSecondaryLink,
 } from "@/components/site-cta-row";
-import { docSections, faqItems } from "@/content/doc-data";
+import { docMeta, docSections, faqItems } from "@/content/doc-data";
 import { siteName, siteUrl } from "@/lib/site";
 import { wpPluginUrl } from "@/lib/site-nav";
 
 const docPageDescription =
-  "Guide d’installation, configuration Chariow, Pulse (webhook), shortcodes, bonnes pratiques et FAQ. Chariow Paywall pour WordPress.";
+  "Guide d’installation Chariow Paywall : produit Licence, clé API, Pulse, shortcodes, e-mails, abonnés, filtres développeurs et dépannage. WordPress 5.8–7.0.";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -43,25 +43,22 @@ export default function DocumentationPage() {
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
                 aria-hidden
               />
-              Guide
+              Guide · v{docMeta.version}
             </span>
             <h1 className="ds-heading-page mt-5">Documentation</h1>
             <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-              Installation, produit Licence, clé API, Pulse, shortcodes et gestion
-              des accès. Pour une présentation détaillée des possibilités,
-              consultez la page{" "}
+              Restreignez l’accès à vos articles et encaissez par paiement mobile
+              ou carte bancaire, directement depuis WordPress. Six étapes pour
+              démarrer, puis shortcodes, e-mails, abonnés et référence
+              développeurs. Voir aussi{" "}
               <Link href="/fonctionnalites" className="ds-link-muted">
                 Fonctionnalités
               </Link>
               .
             </p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-500">
-              La syntaxe précise des shortcodes et les réglages propres à votre
-              version figurent dans{" "}
-              <strong className="font-medium text-zinc-700">
-                Chariow Paywall, Aide
-              </strong>
-              , sur votre administration WordPress.
+              {docMeta.compatibility}. Contenu aligné sur la documentation du
+              plugin.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3 lg:justify-end">

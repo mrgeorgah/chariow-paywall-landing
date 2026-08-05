@@ -1,9 +1,15 @@
 /**
- * Contenu éditorial dérivé de la documentation du plugin Chariow Paywall (WP).
+ * Contenu éditorial dérivé de DOCUMENTATION.md du plugin Chariow Paywall (v1.0.2).
  * Texte adapté pour le site vitrine (sans modifier le dépôt plugin).
  */
 
 import { paymentMethodsMarketingList } from "@/lib/site";
+
+export type DocTable = {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
 
 export type DocSection = {
   id: string;
@@ -12,10 +18,13 @@ export type DocSection = {
   paragraphs?: string[];
   bullets?: string[];
   steps?: { n: string; title: string; text: string }[];
-  table?: { headers: string[]; rows: string[][] };
+  /** @deprecated Préférer `tables` pour plusieurs tableaux */
+  table?: DocTable;
+  tables?: DocTable[];
   note?: string;
+  /** Emplacement de l’encadré : avant le contenu (`top`, défaut) ou après tableaux / exemples (`bottom`). */
+  notePosition?: "top" | "bottom";
   links?: { href: string; label: string }[];
-  /** Exemples de shortcodes / commandes (syntaxe indicative, confirmer dans le plugin) */
   codeExamples?: { title?: string; code: string }[];
 };
 
@@ -23,97 +32,113 @@ export type DocSection = {
 export const DOC_NAV_GROUPS: { label: string; ids: string[] }[] = [
   {
     label: "Vue d’ensemble",
-    ids: ["introduction", "demarrage-rapide"],
+    ids: ["comment-ca-marche", "prerequis"],
   },
   {
-    label: "Configuration Chariow",
-    ids: ["compte-chariow", "produit-licence", "cle-api"],
+    label: "Mise en route",
+    ids: [
+      "produit-licence",
+      "cle-api",
+      "installer",
+      "importer-produits",
+      "pulse",
+      "proteger-article",
+    ],
   },
   {
-    label: "WordPress",
-    ids: ["installer", "licences-wp", "pulse", "articles-premium"],
+    label: "Référence",
+    ids: ["shortcodes", "emails", "abonnes", "apparence"],
   },
   {
-    label: "Référence et exploitation",
-    ids: ["shortcodes", "flux", "acces", "emails", "bonnes-pratiques"],
+    label: "Avancé",
+    ids: ["developpeurs", "confidentialite"],
   },
 ];
 
+export const docMeta = {
+  version: "1.0.2",
+  compatibility: "WordPress 5.8 à 7.0 · PHP 7.4+",
+} as const;
+
 export const docSections: DocSection[] = [
   {
-    id: "introduction",
-    title: "Introduction",
-    lead: `Chariow Paywall établit la liaison entre WordPress et Chariow afin de monétiser l’accès à vos contenus. Le lecteur règle sur Chariow : paiement mobile ${paymentMethodsMarketingList} ou carte bancaire ; les moyens sont déjà proposés sur la plateforme, sans paramétrage d’intégration dans WordPress. Chariow notifie votre site par webhook (Pulse) ; le plugin ouvre l’accès et adresse le courriel de bienvenue.`,
-    paragraphs: [
-      "En synthèse : **Chariow assure l’encaissement**, **WordPress applique le paywall et l’affichage**, **Pulse transmet** les ventes vers votre base d’abonnés.",
-      "Prérequis Chariow : compte créateur, boutique, au moins un produit **Licence** publié. Prérequis WordPress : extension installée, clé API valide, API REST activée (comportement standard).",
-      "Ce guide respecte l’ordre recommandé : compte Chariow, produit Licence, clé API, installation WordPress, synchronisation des licences, Pulse, contenus premium.",
+    id: "comment-ca-marche",
+    title: "Comment ça marche",
+    lead: `Votre lecteur ouvre un article protégé et voit un extrait suivi du bloc d’abonnement. Il paie sur le checkout Chariow, par Mobile Money ${paymentMethodsMarketingList} ou par carte. Chariow prévient votre site, l’accès s’ouvre, et l’e-mail de bienvenue part.`,
+    paragraphs: ["Trois choses à retenir :"],
+    bullets: [
+      "**Aucun compte WordPress à créer par le lecteur.** Le plugin en crée un automatiquement et lui envoie un lien pour définir son mot de passe.",
+      "**Aucune donnée bancaire ne transite par votre site.** Le paiement est intégralement traité par Chariow.",
+      "**L’accès se referme tout seul** à la fin de la période, avec des rappels avant échéance.",
+    ],
+    codeExamples: [
+      {
+        title: "Schéma",
+        code: "Article protégé  →  Bloc paywall  →  Checkout Chariow  →  Pulse reçu  →  Accès ouvert + e-mail",
+      },
     ],
     links: [
       {
         href: "https://help.chariow.com/fr/collections/193-licences",
         label: "Aide Chariow : Licences",
       },
-      { href: "https://chariow.dev/fr/introduction/overview", label: "Documentation API Chariow" },
+      {
+        href: "https://chariow.dev/fr/introduction/overview",
+        label: "Documentation API Chariow",
+      },
     ],
   },
   {
-    id: "demarrage-rapide",
-    title: "Démarrage rapide",
-    lead: "Parcours minimal pour traiter un premier paiement et débloquer un article :",
-    bullets: [
-      "**Chariow** : compte, boutique, produit **Licence** publié (conserver l’identifiant `prd_…`).",
-      "**Clé API** : créée dans Paramètres, section Développeur, puis saisie dans WordPress.",
-      "**WordPress** : extension activée, onglet **Licences** synchronisé, produit activé ou défini par défaut.",
-      "**Pulse** : URL du webhook renseignée dans Chariow, événements de vente et de licence sélectionnés, envoi d’un test.",
-      "**Contenu** : au moins un article défini comme premium et associé au produit Licence approprié.",
-    ],
-    note: "Tant que le Pulse n’est pas correctement configuré, un paiement peut être conclu sur Chariow sans création d’abonné dans WordPress : il convient de valider le webhook avant toute ouverture au public.",
-  },
-  {
-    id: "compte-chariow",
-    title: "1. Compte et boutique Chariow",
-    paragraphs: [
-      "Créez un compte sur chariow.com, puis configurez une boutique. Les moyens de paiement (mobile et cartes) sont administrés sur Chariow : aucun agrégateur de paiement n’est à paramétrer dans WordPress. La connexion de l’extension s’effectue au moyen de la clé API, seule exigence technique côté site.",
-      "Complétez préalablement les informations légales et de facturation requises par Chariow avant la publication de produits.",
-      "Pour plusieurs sites, une même boutique peut suffire : les produits Licence sont identifiés par leur identifiant et synchronisés dans chaque instance WordPress où l’extension est installée.",
-    ],
+    id: "prerequis",
+    title: "Prérequis",
+    table: {
+      headers: ["Élément", "Détail"],
+      rows: [
+        ["Compte Chariow", "Avec un produit de type Licence publié"],
+        ["Clé API secrète", "Format sk_live_…"],
+        ["WordPress", "5.8 minimum, testé jusqu’à 7.0"],
+        ["PHP", "7.4 minimum"],
+        ["API REST", "Active (c’est le cas par défaut)"],
+        ["HTTPS", "Requis pour recevoir les Pulses"],
+      ],
+    },
+    note: "Un plugin SMTP (WP Mail SMTP, FluentSMTP, Brevo…) est vivement conseillé. L’envoi PHP natif de la plupart des hébergements finit en indésirables.",
+    notePosition: "bottom",
   },
   {
     id: "produit-licence",
-    title: "2. Produit de type Licence",
-    note: "Le produit doit être de type Licence : ce mode produit délivre des clés à chaque vente et permet la vérification des droits d’accès par l’API.",
+    title: "Étape 1 : Créer le produit Licence dans Chariow",
+    note: "Le produit **doit** être de type Licence : c’est ce type qui génère une clé par vente et expose les données nécessaires à la vérification d’accès.",
     steps: [
       {
         n: "1",
-        title: "Créer le produit",
-        text: "Dashboard Chariow : Produits, puis Ajouter un produit.",
+        title: "Ajouter un produit",
+        text: "Tableau de bord Chariow → **Produits** → **Ajouter**.",
       },
       {
         n: "2",
         title: "Choisir Licences",
-        text: "Sélectionner la carte Licences, puis Continuer.",
+        text: "Choisissez la carte **Licences**, puis Continuer.",
       },
       {
         n: "3",
-        title: "Nom, catégorie, prix",
-        text: "Intitulé explicite, paiement unique, montant.",
+        title: "Nom, prix, durée",
+        text: "Renseignez le nom commercial, le prix et la **durée de validité**.",
       },
       {
         n: "4",
-        title: "Clés",
-        text: "Génération automatique recommandée : format des clés, durée de validité (par exemple 30 ou 365 jours), nombre maximal d’activations.",
+        title: "Clés automatiques",
+        text: "Activez la génération automatique des clés.",
       },
       {
         n: "5",
-        title: "Visibilité boutique (optionnel)",
-        text: "Le produit peut être masqué sur la boutique publique tout en demeurant disponible pour l’API et l’extension.",
+        title: "Visibilité (optionnel)",
+        text: "Vous pouvez masquer le produit sur la vitrine : il reste utilisable par le plugin.",
       },
-      {
-        n: "6",
-        title: "Publier",
-        text: "Conserver l’identifiant produit (format prd_…).",
-      },
+    ],
+    paragraphs: [
+      "**Réglage à ne pas oublier.** Dans **Produits → votre produit → Paramètres**, tout en bas, désactivez **Envoyer automatiquement la clé de licence par email**. Le plugin envoie déjà son propre e-mail de bienvenue, qui contient le lien de définition du mot de passe. Si vous laissez ce réglage actif, votre abonné reçoit **deux messages pour un seul achat**.",
+      "**La durée de validité fait foi.** Le champ **Durée de validité** du produit Chariow détermine la date d’expiration de l’abonnement côté WordPress. Laissé vide, le plugin applique 30 jours par défaut.",
     ],
     links: [
       {
@@ -128,33 +153,13 @@ export const docSections: DocSection[] = [
   },
   {
     id: "cle-api",
-    title: "3. Clé API",
-    steps: [
-      {
-        n: "1",
-        title: "Paramètres",
-        text: "Dashboard Chariow : Paramètres (icône engrenage).",
-      },
-      {
-        n: "2",
-        title: "Développeur",
-        text: "Onglet Développeur en bas de page.",
-      },
-      {
-        n: "3",
-        title: "Création",
-        text: "Rubrique Clés API, puis Créer une clé (par exemple intitulée « WordPress, nom du site »).",
-      },
-      {
-        n: "4",
-        title: "Copie",
-        text: "La clé secrète n’est affichée qu’une fois (préfixe sk_…). Saisissez-la dans Chariow Paywall, Configuration, Connexion API.",
-      },
-    ],
-    note: "La clé API est confidentielle : ne la divulguez pas. En cas de compromission, révoquez-la et créez-en une nouvelle depuis le tableau de bord.",
+    title: "Étape 2 : Récupérer la clé API",
     paragraphs: [
-      "Elle authentifie les échanges entre WordPress et l’API Chariow (synchronisation des produits, contrôles). Elle ne se substitue pas à la configuration du Pulse : les webhooks utilisent l’URL dédiée fournie par l’extension.",
+      "Chariow → **Paramètres** → **API** → créez une clé secrète (`sk_live_…`).",
+      "Cette clé donne accès à votre boutique. Traitez-la comme un mot de passe : ne la partagez pas, ne la commitez pas dans un dépôt.",
     ],
+    note: "Elle authentifie les échanges entre WordPress et l’API Chariow (synchronisation des produits, sessions de paiement). Elle ne se substitue pas à la configuration du Pulse.",
+    notePosition: "bottom",
     links: [
       {
         href: "https://chariow.dev/fr/introduction/authentication",
@@ -164,206 +169,290 @@ export const docSections: DocSection[] = [
   },
   {
     id: "installer",
-    title: "4. Installer le plugin WordPress",
+    title: "Étape 3 : Installer le plugin",
     steps: [
       {
         n: "1",
-        title: "Installation",
-        text: "Extensions : Ajouter, rechercher « Chariow Paywall », Installer, Activer. À défaut : Extensions, Téléverser une extension (archive ZIP), lorsque fournie.",
+        title: "Téléverser",
+        text: "WordPress → **Extensions** → **Ajouter** → **Téléverser une extension**.",
       },
       {
         n: "2",
-        title: "Connexion",
-        text: "Chariow Paywall, Configuration : saisir la clé API, Valider.",
-      },
-    ],
-    paragraphs: [
-      "Après activation, ouvrez le menu Chariow Paywall : si la clé est acceptée, procédez à la synchronisation des produits Licence.",
-      "Vérifiez que l’**API REST** n’est pas désactivée (filtres, extensions de sécurité ou fichiers mu-plugins). À défaut, le webhook et certaines fonctions ne fonctionneront pas correctement.",
-    ],
-  },
-  {
-    id: "licences-wp",
-    title: "5. Licences dans WordPress",
-    steps: [
-      {
-        n: "1",
-        title: "Onglet Licences",
-        text: "Menu Chariow Paywall, entrée Licences.",
-      },
-      {
-        n: "2",
-        title: "Synchroniser",
-        text: "Importer depuis Chariow l’ensemble des produits Licence, y compris ceux non visibles sur la boutique.",
+        title: "Activer",
+        text: "Sélectionnez le fichier `chariow-paywall.zip`, installez, activez.",
       },
       {
         n: "3",
-        title: "Activer",
-        text: "Activer le produit concerné et, le cas échéant, le définir comme valeur par défaut.",
-      },
-      {
-        n: "4",
-        title: "ID manuel",
-        text: "Si nécessaire : Ajouter manuellement, identifiant prd_…, Vérifier, Ajouter.",
+        title: "Connecter",
+        text: "Ouvrez **Chariow Paywall → Configuration**, collez votre clé API, cliquez sur **Valider**.",
       },
     ],
     paragraphs: [
-      "Chaque article premium peut être associé à l’un des produits synchronisés. Un produit par défaut simplifie la configuration lorsqu’une seule offre prédomine.",
-      "Après modification du prix ou de la durée sur Chariow, exécutez une nouvelle synchronisation afin que WordPress reflète les informations affichées sur le paywall.",
+      "Le nom de votre boutique s’affiche : la connexion est établie.",
+      "À l’activation, le plugin crée deux pages : **Mon compte** et **Abonnement**.",
+    ],
+  },
+  {
+    id: "importer-produits",
+    title: "Étape 4 : Importer vos produits",
+    paragraphs: [
+      "**Chariow Paywall → Licences** → **Récupérer depuis Chariow**.",
+      "Vos produits Licence apparaissent, y compris ceux masqués sur la vitrine. Activez celui qui vous intéresse, puis définissez-le par défaut via le menu ⋮ de sa ligne.",
+      "Si un produit n’apparaît pas, utilisez **Ajouter manuellement** avec son identifiant (`prd_…`).",
+      "Le **produit par défaut** est celui utilisé sur tous les articles pour lesquels vous ne choisissez pas explicitement une offre.",
     ],
   },
   {
     id: "pulse",
-    title: "6. Pulse (webhook)",
-    lead: "Le Pulse est le mécanisme de notification de Chariow : lorsqu’un paiement est confirmé, Chariow appelle l’URL de votre site afin que WordPress enregistre l’abonné et envoie le courriel de bienvenue.",
-    paragraphs: [
-      "L’URL à indiquer dans Chariow est fournie dans WordPress, sous la forme `votre-site/wp-json/cwp/v1/webhook` (voir Chariow Paywall, Webhooks ou Aide).",
-      "Les événements habituellement retenus sont la vente conclue (successful.sale) et l’activation de licence (license.activated). Les libellés peuvent varier selon votre interface Chariow.",
-      "Sans Pulse, les paiements en ligne ne génèrent pas d’abonné dans WordPress : ni courriel de bienvenue ni entrée dans la liste des abonnés. Les statistiques de l’extension s’appuient sur ces enregistrements.",
-      "Après configuration, lancez un test de Pulse depuis Chariow et consultez les journaux WordPress en l’absence de résultat.",
-      "En production, l’URL du webhook doit être servie en **HTTPS** ; évitez les redirections superflues susceptibles d’échouer.",
-    ],
+    title: "Étape 5 : Configurer le Pulse",
+    lead: "Le Pulse est la notification que Chariow envoie à votre site après une vente. **Sans Pulse, l’accès ne s’ouvre pas.**",
     steps: [
       {
         n: "1",
-        title: "Créer un Pulse",
-        text: "Chariow : Automatisations, Pulses.",
+        title: "Copier l’URL",
+        text: "Copiez l’URL affichée dans **Chariow Paywall → Webhooks** : `https://votre-site.com/wp-json/cwp/v1/webhook`.",
       },
       {
         n: "2",
-        title: "URL",
-        text: "Saisir l’URL du webhook indiquée par l’extension.",
+        title: "Créer un Pulse",
+        text: "Chariow → **Automatisations** → **Pulses** → **Créer**.",
       },
       {
         n: "3",
-        title: "Événements",
-        text: "Sélectionner les événements de vente et de licence conformément à la documentation Chariow.",
+        title: "Coller l’URL",
+        text: "Collez l’URL (**HTTPS obligatoire**).",
       },
       {
         n: "4",
-        title: "Produit",
-        text: "Rattacher au produit licence ou laisser vide pour l’ensemble des produits.",
+        title: "Événements",
+        text: "Activez **exclusivement** les trois événements ci-dessous.",
       },
       {
         n: "5",
-        title: "Test",
-        text: "Enregistrer, envoyer un pulse de test, contrôler les journaux dans Webhooks.",
+        title: "Tester",
+        text: "Enregistrez, envoyez un Pulse de test, puis vérifiez l’entrée dans **Chariow Paywall → Webhooks**.",
       },
     ],
-  },
-  {
-    id: "articles-premium",
-    title: "7. Marquer un article comme premium",
-    paragraphs: [
-      "La méthode privilégiée est la boîte à options dans l’éditeur : vous sélectionnez le produit Licence, puis publiez. Les étiquettes et catégories « premium » demeurent possibles à d’autres fins (thème, filtrage) ; la boîte à options assure le rattachement produit pour le paywall.",
-      "Dans l’**extrait**, fournissez un contenu suffisant pour inciter à l’abonnement ; le corps complet s’affiche après paiement ou pour les abonnés actifs.",
-    ],
     table: {
-      headers: ["Méthode", "Comment", "Recommandé"],
+      headers: ["Événement", "Effet"],
       rows: [
-        [
-          "Boîte à options (éditeur)",
-          "Barre latérale : Chariow Paywall, activer, choisir le produit, Publier.",
-          "Oui",
-        ],
-        [
-          "Étiquette",
-          "Ajouter l’étiquette premium.",
-          "Non",
-        ],
-        [
-          "Catégorie",
-          "Attribuer une catégorie premium.",
-          "Non",
-        ],
+        ["successful.sale", "Ouvre l’accès et déclenche l’e-mail de bienvenue"],
+        ["license.revoked", "Retire l’accès"],
+        ["license.expired", "Marque l’abonnement expiré"],
       ],
     },
+    note: "Ne sélectionnez pas « Tous les événements ». Ce réglage envoie à votre site des notifications dont il n’a pas l’usage. Si votre boutique n’émet pas `successful.sale` pour ce produit, activez `license.issued` à sa place, **sans cumuler les deux**.",
+    notePosition: "bottom",
+  },
+  {
+    id: "proteger-article",
+    title: "Étape 6 : Protéger un article",
+    paragraphs: [
+      "Ouvrez un article, puis dans la colonne latérale, encadré **Chariow Paywall** : cochez **Activer le paywall**, et choisissez éventuellement une offre différente de celle par défaut. Publiez. Le lecteur non abonné voit un extrait suivi du bloc d’abonnement.",
+      "Vous pouvez aussi protéger un article en lui attribuant l’étiquette ou la catégorie `premium`.",
+      "Dans la liste des articles, une colonne **Paywall** indique d’un coup d’œil les contenus protégés.",
+    ],
   },
   {
     id: "shortcodes",
-    title: "Shortcodes",
-    lead: "Trois shortcodes couvrent les usages courants : page d’abonnement complète, indication de statut pour le visiteur, bouton isolé vers une offre. Insérez-les depuis l’éditeur WordPress (bloc shortcode ou écran d’aide de l’extension). Le rendu s’affiche à l’emplacement choisi, par exemple sur une page dédiée à l’abonnement.",
-    bullets: [
-      "**Abonnement** : formulaire complet sur une page dédiée ; rattachement possible à un produit Chariow (identifiant produit).",
-      "**Statut** : indique si le visiteur dispose d’un abonnement actif, avec un affichage adapté.",
-      "**Bouton** : simple appel à l’action vers le paiement, libellé et produit configurables.",
-    ],
-    codeExamples: [
-      {
-        title: "Exemples indicatifs (attributs selon l’écran Chariow Paywall, Aide)",
-        code: `[cwp_subscribe product_id="prd_xxx"]
-
-[cwp_status]
-
-[cwp_button product_id="prd_xxx" label="S’abonner"]`,
-      },
-    ],
-    paragraphs: [
-      "Les noms des shortcodes et la liste des attributs (classes CSS, textes, produit par défaut) figurent dans **Chariow Paywall, Aide**, selon la version installée.",
-      "Il est recommandé de réserver une **page dédiée** au formulaire d’abonnement afin de limiter les interférences avec les contenus éditoriaux et d’en faciliter l’analyse.",
-    ],
-  },
-  {
-    id: "flux",
-    title: "Flux de paiement (vue d’ensemble)",
-    bullets: [
-      "Le lecteur consulte un article premium.",
-      "Le paywall apparaît après l’extrait.",
-      "Saisie du nom, du courriel et du téléphone.",
-      "Redirection vers le paiement sur Chariow.",
-      "Paiement (mobile money ou carte selon l’offre).",
-      "Notification Pulse : enregistrement de l’abonné dans WordPress, envoi du courriel de bienvenue.",
-      "Accès au contenu débloqué.",
-    ],
-    paragraphs: [
-      "Lorsque le paiement est retardé (réseau mobile), le lecteur peut demeurer sur la page de retour : le Pulse crée l’accès dès confirmation par Chariow, sans intervention manuelle de votre part.",
-    ],
-  },
-  {
-    id: "acces",
-    title: "Gestion des accès",
+    title: "Les shortcodes",
     table: {
-      headers: ["Cas", "Comportement"],
+      headers: ["Shortcode", "Rôle"],
       rows: [
-        ["Administrateur WordPress", "Accès intégral au contenu (paywall non appliqué)."],
-        ["Abonné disposant d’un compte WordPress (même courriel)", "Accès automatique."],
-        [
-          "Abonné sans session ouverte",
-          "Formulaire « J’ai déjà un abonnement » : courriel et mot de passe WordPress.",
-        ],
-        ["Licence expirée", "Accès refusé, paywall affiché."],
-        ["Licence révoquée (remboursement)", "Accès retiré via Pulse."],
+        ["[cwp_subscribe]", "Bloc d’abonnement complet"],
+        ["[cwp_button]", "Bouton d’abonnement seul, à insérer dans un contenu"],
+        ["[cwp_status]", "Affiche l’état de l’abonnement du visiteur"],
       ],
     },
-    paragraphs: [
-      "Le cookie de session est associé au courriel validé par Chariow ; en cas d’incertitude, le lecteur peut emprunter le flux « déjà abonné » sur le paywall.",
-      "Les **administrateurs** consultent le contenu sans restriction : pour tester le parcours payant, utilisez un compte lecteur ou la navigation privée.",
+    paragraphs: ["Attributs disponibles :"],
+    codeExamples: [
+      {
+        code: `[cwp_subscribe product_id="prd_xxxxx" title="Votre titre" desc="Votre description"]
+[cwp_button product_id="prd_xxxxx" label="Je m'abonne"]`,
+      },
     ],
+    note: "Sans `product_id`, le produit par défaut est utilisé. Les blocs `[cwp_button]` et `[cwp_status]` disparaissent automatiquement pour un abonné actif.",
+    notePosition: "bottom",
   },
   {
     id: "emails",
-    title: "Emails",
+    title: "Les quatre e-mails automatiques",
+    tables: [
+      {
+        headers: ["E-mail", "Moment", "Contenu"],
+        rows: [
+          [
+            "Bienvenue",
+            "Paiement confirmé",
+            "Récapitulatif et lien de définition du mot de passe",
+          ],
+          ["Rappel J-7", "7 jours avant la fin", "Invitation à renouveler"],
+          ["Rappel J-1", "La veille de la fin", "Dernier rappel"],
+          [
+            "Fin d’accès",
+            "À l’expiration, à la réception de license.revoked ou license.expired, et sur demande lors d’une révocation manuelle",
+            "Lien de réabonnement",
+          ],
+        ],
+      },
+      {
+        caption: "Variables disponibles",
+        headers: ["Variable", "Contenu"],
+        rows: [
+          ["{first_name} {last_name}", "Prénom, nom"],
+          ["{email}", "Adresse e-mail"],
+          ["{created_at}", "Date d’inscription"],
+          ["{expires_at}", "Date de fin, ou « À vie »"],
+          ["{reset_url}", "Lien de définition du mot de passe (usage unique)"],
+          ["{account_url}", "URL de la page Mon compte"],
+          ["{cookie_days}", "Durée du cookie de reconnaissance"],
+          ["{site_name} {site_url}", "Nom et adresse du site"],
+        ],
+      },
+    ],
     paragraphs: [
-      "Lorsqu’un nouvel abonné est confirmé par Pulse, l’extension envoie un courriel de bienvenue via wp_mail(). L’objet, le corps HTML, le logo et la couleur d’en-tête se personnalisent dans Configuration, Emails.",
-      "Une extension SMTP (WP Mail SMTP, Post SMTP, etc.) améliore généralement la délivrabilité par rapport à la fonction mail() de PHP.",
-      "Variables usuelles : first_name, email, reset_url, expires_at, site_name, etc. La liste exhaustive est indiquée dans l’aide de l’extension.",
-      "Après toute modification substantielle du modèle, effectuez un envoi de test depuis l’écran de configuration.",
-      "Lors des premiers essais, contrôlez les dossiers indésirables ; pour un volume important, configurez SPF et DKIM au niveau du nom de domaine.",
+      "L’e-mail de bienvenue est entièrement personnalisable dans **Configuration → Emails** : sujet, corps HTML, logo, couleur d’en-tête, expéditeur.",
+      "Les rappels et la fin d’accès reposent sur la tâche planifiée quotidienne de WordPress. Sur un site à faible trafic, WP-Cron se déclenche avec du retard : le plugin rattrape alors les rappels non envoyés, chacun ne partant qu’une seule fois.",
     ],
   },
   {
-    id: "bonnes-pratiques",
-    title: "Bonnes pratiques et sécurité",
-    bullets: [
-      "**HTTPS** : certificat valide pour le domaine du site et du webhook.",
-      "**Mises à jour** : WordPress, thème et extensions à jour ; validez sur un environnement de préproduction avant une montée de version majeure.",
-      "**Sauvegardes** : sauvegardez la base de données et les fichiers avant toute modification des réglages du paywall.",
-      "**Clé API** : ne l’incluez pas dans un dépôt Git ; recourez aux constantes wp-config.php ou à un gestionnaire de secrets le cas échéant.",
-      "**Extensions de sécurité** : autorisez les requêtes entrantes vers `/wp-json/cwp/v1/webhook` si un pare-feu applicatif les bloque.",
-      "**Cache** : excluez les pages comportant le paywall ou des shortcodes dynamiques lorsque la mise en cache agressive sert d’anciennes versions aux visiteurs authentifiés.",
-    ],
+    id: "abonnes",
+    title: "Gérer vos abonnés",
+    lead: "**Chariow Paywall → Abonnés** : recherche, filtres par statut, par offre et par période, export CSV.",
+    table: {
+      headers: ["Action", "Effet"],
+      rows: [
+        [
+          "Voir",
+          "Fiche complète : coordonnées, pays, appareil, navigateur, code promo, identifiants Chariow",
+        ],
+        [
+          "Révoquer",
+          "Retire l’accès immédiatement, l’enregistrement reste. Le plugin demande si l’abonné doit être prévenu par e-mail",
+        ],
+        [
+          "Supprimer",
+          "Retire l’abonné et son compte WordPress, une trace reste dans la corbeille",
+        ],
+        ["Restaurer", "Recrée l’abonné et son compte WordPress"],
+      ],
+    },
     paragraphs: [
-      "Pour un contrôle de bout en bout : créez un compte de test sur Chariow avec un montant réduit ou un mode d’essai lorsqu’il est disponible, puis vérifiez la réception du Pulse et du courriel de bienvenue.",
+      "Après une restauration, l’abonné doit passer par « Mot de passe oublié » : le mot de passe d’origine n’est pas récupérable.",
+      "**Statuts**",
+    ],
+    bullets: [
+      "**Actif** : accès ouvert",
+      "**Expiré** : la période est terminée",
+      "**Révoqué** : accès retiré manuellement ou après remboursement",
+    ],
+  },
+  {
+    id: "apparence",
+    title: "Personnaliser l’apparence",
+    paragraphs: [
+      "**Configuration → Bloc paywall** : titre, texte, libellés des boutons, prix affiché, couleurs (accent, fond, texte), longueur de l’extrait visible.",
+      "**Badge Premium** : un badge texte optionnel après le titre des contenus protégés, dans les listes comme sur la page de l’article. Libellé et couleurs réglables.",
+      "**Espace abonné** : la page Mon compte reprend le logo de votre site et votre couleur d’accent.",
+    ],
+  },
+  {
+    id: "developpeurs",
+    title: "Pour les développeurs",
+    tables: [
+      {
+        caption: "Filtres disponibles",
+        headers: ["Filtre", "Rôle", "Défaut"],
+        rows: [
+          ["cwp_paywall_post_types", "Types de contenu protégeables", "['post']"],
+          [
+            "cwp_default_subscription_days",
+            "Durée par défaut si Chariow n’en fournit pas",
+            "30",
+          ],
+          [
+            "cwp_purchase_merge_window_seconds",
+            "Fenêtre de fusion des signaux d’un même achat",
+            "1800",
+          ],
+          [
+            "cwp_show_title_premium_badges",
+            "Afficher le badge après un titre",
+            "true",
+          ],
+          [
+            "cwp_clear_access_cookie_on_logout",
+            "Effacer le cookie à la déconnexion",
+            "true",
+          ],
+          [
+            "cwp_rate_limit_max_attempts",
+            "Tentatives de connexion tolérées par IP",
+            "10",
+          ],
+          ["cwp_rate_limit_window_seconds", "Fenêtre de comptage", "900"],
+          [
+            "cwp_client_ip",
+            "Adresse IP retenue derrière un reverse proxy",
+            "REMOTE_ADDR",
+          ],
+          [
+            "cwp_count_paywall_view",
+            "Comptabiliser l’affichage du paywall",
+            "true",
+          ],
+          [
+            "cwp_send_access_ended_email",
+            "Envoyer l’e-mail de fin d’accès",
+            "true",
+          ],
+          ["cwp_mail_headers", "En-têtes des e-mails", "aucun"],
+        ],
+      },
+      {
+        caption: "Endpoints REST",
+        headers: ["Endpoint", "Méthode", "Rôle"],
+        rows: [
+          ["/wp-json/cwp/v1/webhook", "POST", "Réception des Pulses Chariow"],
+          ["/wp-json/cwp/v1/return", "GET", "Retour du lecteur après paiement"],
+        ],
+      },
+    ],
+    codeExamples: [
+      {
+        title: "Protéger aussi les pages",
+        code: `add_filter( 'cwp_paywall_post_types', function( $types ) {
+    $types[] = 'page';
+    return $types;
+} );`,
+      },
+      {
+        title: "Vérifier l’accès dans un thème",
+        code: `if ( class_exists( 'CWP_License' ) && CWP_License::has_active_subscription() ) {
+    // Contenu réservé aux abonnés
+}`,
+      },
+    ],
+  },
+  {
+    id: "confidentialite",
+    title: "Confidentialité et données",
+    paragraphs: [
+      "**Données enregistrées sur votre site** : nom, prénom, e-mail, téléphone, pays, appareil, navigateur, code promo, identifiants Chariow (vente, licence, produit), dates d’inscription et d’expiration.",
+      "**Aucune donnée bancaire n’est reçue ni stockée.** Le paiement est traité intégralement par Chariow.",
+      "Le plugin communique avec l’**API Chariow** pour la liste des produits et la création des sessions de paiement. Sur l’écran d’accueil de l’administration, un widget de don facultatif charge des ressources depuis `js.chariowcdn.com`.",
+      "Par défaut, la désinstallation conserve vos données. Pour tout effacer, cochez **Supprimer toutes les données à la désinstallation** dans **Configuration → Avancé** avant de désinstaller.",
+      "Les drapeaux du sélecteur de pays proviennent de circle-flags (licence MIT). Les 193 fichiers sont servis depuis votre site : aucune requête externe pour les afficher.",
+    ],
+    links: [
+      {
+        href: "https://chariow.com/fr/terms-of-service",
+        label: "Conditions d’utilisation Chariow",
+      },
+      {
+        href: "https://chariow.com/fr/privacy-policy",
+        label: "Politique de confidentialité Chariow",
+      },
     ],
   },
 ];

@@ -60,7 +60,7 @@ export default function SupportPage() {
             <div className="ds-card p-6">
               <p className="ds-kicker">Documentation</p>
               <p className="mt-2 text-sm text-zinc-600">
-                Installation, clé API, Pulse, shortcodes, accès et emails.
+                Installation, Pulse, shortcodes, e-mails, abonnés et référence développeurs.
               </p>
               <Link
                 href="/documentation"

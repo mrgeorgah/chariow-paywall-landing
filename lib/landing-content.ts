@@ -55,16 +55,16 @@ export const landingFeatures = {
 
 /** Aperçu accueil : textes des 10 lignes, alignés sur `fonctionnalitesBlocks` (ordre des icônes). */
 export const landingFeatureSummaries: readonly string[] = [
-  "Connectez votre compte Chariow et synchronisez vos produits en un clic.",
-  "Protégez vos articles aux seuls abonnés actifs depuis l'éditeur ou la modification rapide.",
-  "Intégrez le bloc de souscription dans vos articles ou sur toute page via shortcodes.",
-  "Personnalisez le bloc paywall et vos emails transactionnels depuis l'administration.",
+  "Connectez votre compte Chariow et récupérez vos produits Licence en un clic.",
+  "Protégez vos articles depuis l’éditeur, ou via l’étiquette / catégorie premium.",
+  "Intégrez le bloc d’abonnement ou un bouton via les shortcodes [cwp_subscribe] et [cwp_button].",
+  "Personnalisez le bloc paywall, le badge Premium et l’e-mail de bienvenue.",
   `Acceptez les paiements mobiles ${paymentMethodsMarketingList} et les cartes bancaires via Chariow.`,
   "Protégez chaque session abonné avec un cookie signé cryptographiquement.",
-  "Accordez l'accès, envoyez l'email de bienvenue et déclenchez les rappels automatiquement.",
-  "Offrez à vos abonnés une page de compte dédiée, créée automatiquement à l'activation.",
-  "Gérez votre base abonnés avec filtres, révocation, restauration et export CSV.",
-  "Visualisez vos statistiques et consultez l'historique complet des événements Chariow.",
+  "Accordez l’accès via Pulse, envoyez bienvenue, rappels J-7 / J-1 et fin d’accès.",
+  "Offrez les pages Mon compte et Abonnement, créées automatiquement à l’activation.",
+  "Gérez vos abonnés : filtres, révocation, corbeille, restauration et export CSV.",
+  "Visualisez vos statistiques et consultez l’historique complet des événements Chariow.",
 ];
 
 export const landingHow = {
@@ -75,19 +75,19 @@ export const landingHow = {
   steps: [
     {
       title: "Installez le plugin",
-      body: "Téléchargez le fichier ZIP et installez-le via Extensions → Téléverser une extension. Activez en un clic.",
+      body: "Téléversez chariow-paywall.zip via Extensions → Téléverser une extension. Activez : les pages Mon compte et Abonnement sont créées automatiquement.",
     },
     {
       title: "Connectez Chariow",
-      body: "Renseignez votre clé API dans Configuration → Connexion API. Importez vos produits Licence en un clic.",
+      body: "Collez votre clé API (sk_live_…) dans Configuration, validez, puis récupérez vos produits Licence. Configurez le Pulse pour ouvrir les accès après paiement.",
     },
     {
       title: "Protégez vos articles",
-      body: "Dans l’éditeur, cochez Chariow Paywall dans la barre latérale. Choisissez le produit. Publiez.",
+      body: "Dans l’éditeur, cochez Activer le paywall dans la barre latérale. Choisissez éventuellement une offre. Publiez.",
     },
     {
       title: "Vos lecteurs payent",
-      body: "Ils découvrent le bloc de souscription, paient via Chariow et accèdent immédiatement au contenu.",
+      body: "Ils voient l’extrait et le bloc d’abonnement, paient sur Chariow, le Pulse ouvre l’accès et l’e-mail de bienvenue part.",
     },
   ],
 };

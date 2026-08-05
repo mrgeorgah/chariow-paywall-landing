@@ -25,27 +25,27 @@ export const fonctionnalitesItems: readonly {
 }[] = [
   {
     title: "Synchronisation",
-    body: "Connectez votre compte Chariow en quelques secondes. Importez vos produits en un clic et commencez à monétiser vos contenus immédiatement.",
+    body: "Connectez votre compte Chariow avec votre clé API. Récupérez vos produits Licence en un clic — y compris ceux masqués sur la vitrine — et définissez l’offre par défaut.",
     Icon: IconSynchronisation,
   },
   {
     title: "Restriction",
-    body: "Transformez n’importe quel article en contenu premium. Activez la protection depuis l’éditeur ou la modification rapide, sans aucune compétence technique.",
+    body: "Activez le paywall depuis l’éditeur, choisissez une offre, ou utilisez l’étiquette / catégorie premium. Une colonne Paywall repère les contenus protégés d’un coup d’œil.",
     Icon: IconRestriction,
   },
   {
     title: "Intégration",
-    body: "Intégrez le bloc de souscription directement dans vos articles ou sur toute page de votre site grâce aux shortcodes inclus. Sans code, sans friction.",
+    body: "Insérez le bloc d’abonnement complet, un bouton seul ou le statut d’abonnement via les shortcodes [cwp_subscribe], [cwp_button] et [cwp_status].",
     Icon: IconIntegration,
   },
   {
     title: "Personnalisation",
-    body: "Personnalisez entièrement votre bloc paywall et vos emails. Couleurs, logo, textes : chaque détail reflète votre marque, pas celle d’un plugin générique.",
+    body: "Personnalisez le bloc paywall (textes, couleurs, extrait), le badge Premium et l’e-mail de bienvenue : sujet, HTML, logo et couleur d’en-tête.",
     Icon: IconPersonnalisation,
   },
   {
     title: "Paiement",
-    body: `Offrez à vos lecteurs la possibilité de payer par paiement mobile ${paymentMethodsMarketingList} ou par carte bancaire. Chariow gère tout l’encaissement.`,
+    body: `Offrez à vos lecteurs la possibilité de payer par paiement mobile ${paymentMethodsMarketingList} ou par carte bancaire. Chariow gère tout l’encaissement — aucune donnée bancaire ne transite par votre site.`,
     Icon: IconPaiement,
   },
   {
@@ -55,17 +55,17 @@ export const fonctionnalitesItems: readonly {
   },
   {
     title: "Automatisation",
-    body: "Laissez le plugin travailler à votre place. Accès, email de bienvenue, rappels à J-7 et J-1 : tout se déclenche automatiquement après chaque paiement confirmé.",
+    body: "Pulse reçu : accès ouvert. Puis e-mail de bienvenue, rappels à J-7 et J-1, e-mail de fin d’accès à l’expiration ou à la révocation — sans intervention de votre part.",
     Icon: IconAutomatisation,
   },
   {
     title: "Portail",
-    body: "Offrez à vos abonnés un espace dédié pour gérer leur session et consulter leur statut. La page est créée et configurée automatiquement dès l’activation du plugin.",
+    body: "À l’activation, le plugin crée les pages Mon compte et Abonnement. L’espace abonné reprend le logo de votre site et votre couleur d’accent.",
     Icon: IconPortail,
   },
   {
     title: "Gestion d’abonnés",
-    body: "Prenez le contrôle de votre base abonnés. Filtrez, recherchez, révoquez ou restaurez un enregistrement et exportez vos données en CSV en un clic.",
+    body: "Recherchez, filtrez par statut, offre ou période. Révoquez (avec e-mail optionnel), supprimez vers la corbeille, restaurez, et exportez en CSV.",
     Icon: IconGestionAbonnes,
   },
   {
