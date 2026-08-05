@@ -8,7 +8,7 @@ import {
 } from "@/lib/fonctionnalites-content";
 import { landingFeatureSummaries, landingFeatures } from "@/lib/landing-content";
 
-/** Ordre en colonne unique : kicker G, F0–F4, kicker D, F5–F9. En md+ : order-none, ordre DOM (paires sur la même ligne). */
+/** Ordre en colonne unique : kicker G, F0 à F4, kicker D, F5 à F9. En md+ : order-none, ordre DOM (paires sur la même ligne). */
 const FEATURE_MOBILE_ORDER = [
   "order-2 md:order-none",
   "order-3 md:order-none",

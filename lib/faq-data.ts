@@ -20,7 +20,7 @@ export const productFaqItems: FaqItem[] = [
   },
   {
     q: "Quels moyens de paiement sont disponibles pour mes lecteurs ?",
-    a: `Tous les moyens de paiement disponibles via Chariow selon votre pays — Mobile Money ${paymentMethodsMarketingList}, cartes bancaires et plus encore. Ils sont automatiquement proposés à vos lecteurs, sans aucune configuration de votre côté.`,
+    a: `Tous les moyens de paiement disponibles via Chariow selon votre pays : Mobile Money ${paymentMethodsMarketingList}, cartes bancaires et bien d’autres. Ils sont automatiquement proposés à vos lecteurs, sans aucune configuration de votre côté.`,
   },
   {
     q: "Comment est gérée l’expiration d’un abonnement ?",
@@ -40,11 +40,11 @@ export const productFaqItems: FaqItem[] = [
   },
 ];
 
-/** FAQ technique et dépannage (documentation, #faq) — alignée sur DOCUMENTATION.md. */
+/** FAQ technique et dépannage (documentation, #faq), alignée sur DOCUMENTATION.md. */
 export const documentationFaqItems: FaqItem[] = [
   {
     q: "L’accès ne s’ouvre pas après un paiement",
-    a: "Ouvrez Chariow Paywall → Webhooks et regardez le journal. Aucune entrée : le Pulse n’arrive pas (vérifiez l’URL en HTTPS et que l’hébergeur n’bloque pas les requêtes entrantes). Entrée en error_no_email : le Pulse ne contient pas d’adresse e-mail exploitable. Entrée en unsupported : l’événement reçu n’est pas géré — vérifiez la sélection de votre Pulse (successful.sale, license.revoked, license.expired).",
+    a: "Ouvrez Chariow Paywall → Webhooks et regardez le journal. Aucune entrée : le Pulse n’arrive pas, vérifiez que l’URL est en HTTPS et que votre hébergeur ne bloque pas les requêtes entrantes. Entrée en error_no_email : le Pulse ne contient pas d’adresse e-mail exploitable. Entrée en unsupported : l’événement reçu n’est pas géré, vérifiez la sélection de votre Pulse (successful.sale, license.revoked, license.expired).",
   },
   {
     q: "L’abonné reçoit deux e-mails",

@@ -38,7 +38,7 @@ Copier `.env.example` vers `.env.local` (ou `.env`) et définir `NEXT_PUBLIC_SIT
 | `logo.svg` | Bandeau, header (import plugin) |
 | `icon.svg` | Favicon / PWA / pied de page |
 | `logo-cinepium.svg` | Preuve sociale (section « Ils nous font confiance », `lib/landing-content.ts`) |
-| `*.svg` (Momo, Visa, Wave, etc.) | Logos du bandeau moyens de paiement — liste dans `lib/payment-methods.ts` |
+| `*.svg` (Momo, Visa, Wave, etc.) | Logos du bandeau moyens de paiement, liste dans `lib/payment-methods.ts` |
 
 Tu peux remplacer ces fichiers en gardant les mêmes noms, ou adapter les chemins dans `lib/payment-methods.ts` et `lib/landing-content.ts`.
 

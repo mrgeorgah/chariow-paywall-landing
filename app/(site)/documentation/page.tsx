@@ -14,7 +14,7 @@ import { siteName, siteUrl } from "@/lib/site";
 import { wpPluginUrl } from "@/lib/site-nav";
 
 const docPageDescription =
-  "Guide d’installation Chariow Paywall : produit Licence, clé API, Pulse, shortcodes, e-mails, abonnés, filtres développeurs et dépannage. WordPress 5.8–7.0.";
+  "Guide d’installation Chariow Paywall : produit Licence, clé API, Pulse, shortcodes, e-mails, abonnés, filtres développeurs et dépannage. WordPress 5.8 à 7.0.";
 
 export const metadata: Metadata = {
   title: "Documentation",

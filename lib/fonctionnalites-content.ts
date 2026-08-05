@@ -25,7 +25,7 @@ export const fonctionnalitesItems: readonly {
 }[] = [
   {
     title: "Synchronisation",
-    body: "Connectez votre compte Chariow avec votre clé API. Récupérez vos produits Licence en un clic — y compris ceux masqués sur la vitrine — et définissez l’offre par défaut.",
+    body: "Connectez votre compte Chariow avec votre clé API. Récupérez vos produits Licence en un clic, y compris ceux masqués sur la vitrine, puis définissez l’offre par défaut.",
     Icon: IconSynchronisation,
   },
   {
@@ -45,7 +45,7 @@ export const fonctionnalitesItems: readonly {
   },
   {
     title: "Paiement",
-    body: `Offrez à vos lecteurs la possibilité de payer par paiement mobile ${paymentMethodsMarketingList} ou par carte bancaire. Chariow gère tout l’encaissement — aucune donnée bancaire ne transite par votre site.`,
+    body: `Offrez à vos lecteurs la possibilité de payer par paiement mobile ${paymentMethodsMarketingList} ou par carte bancaire. Chariow gère tout l’encaissement : aucune donnée bancaire ne transite par votre site.`,
     Icon: IconPaiement,
   },
   {
@@ -55,7 +55,7 @@ export const fonctionnalitesItems: readonly {
   },
   {
     title: "Automatisation",
-    body: "Pulse reçu : accès ouvert. Puis e-mail de bienvenue, rappels à J-7 et J-1, e-mail de fin d’accès à l’expiration ou à la révocation — sans intervention de votre part.",
+    body: "Pulse reçu : accès ouvert. Puis e-mail de bienvenue, rappels à J-7 et J-1, et e-mail de fin d’accès à l’expiration ou à la révocation, sans intervention de votre part.",
     Icon: IconAutomatisation,
   },
   {

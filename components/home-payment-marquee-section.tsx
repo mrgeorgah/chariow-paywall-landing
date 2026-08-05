@@ -10,8 +10,7 @@ export function HomePaymentMarqueeSection() {
       className="border-b border-zinc-200/70 bg-white ds-section-y-xl"
     >
       <FadeInOnScroll className="mx-auto w-full min-w-0 max-w-content px-4 sm:px-6">
-        <p className="ds-kicker">{landingPayments.kicker}</p>
-        <h2 className="ds-section-title mt-4 max-w-full text-balance sm:max-w-3xl">
+        <h2 className="ds-section-title max-w-full text-balance sm:max-w-3xl">
           {landingPayments.titleLine1}{" "}
           {landingPayments.titleLine2Before}
           <span className="font-semibold text-brand">{landingPayments.titleEm}</span>

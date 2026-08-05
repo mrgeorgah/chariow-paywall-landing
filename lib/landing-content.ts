@@ -22,7 +22,7 @@ export const landingWhy = {
     {
       num: "01",
       title: "Toutes les méthodes de paiement, déjà incluses.",
-      body: "Paiement mobile, carte bancaire — vos lecteurs paient avec leur moyen de paiement habituel. Vous encaissez sans vous soucier de rien.",
+      body: "Paiement mobile ou carte bancaire : vos lecteurs paient avec leur moyen habituel. Vous encaissez sans vous soucier de rien.",
     },
     {
       num: "02",
@@ -93,7 +93,6 @@ export const landingHow = {
 };
 
 export const landingPayments = {
-  kicker: "Moyens de paiement",
   titleLine1: "Vos lecteurs paient",
   titleLine2Before: "comme ils ",
   titleEm: "veulent",
@@ -102,7 +101,6 @@ export const landingPayments = {
 };
 
 export const landingSocialProof = {
-  kicker: "Déjà en production",
   title: "Des éditeurs qui ont choisi de monétiser leur contenu.",
   description:
     "Médias, blogs et sites d’actualité utilisent Chariow Paywall pour proposer leurs meilleurs articles en accès payant, avec un parcours d’abonnement fluide pour leurs lecteurs.",

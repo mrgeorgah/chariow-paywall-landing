@@ -44,7 +44,7 @@ export function LandingFaqSection() {
             <MoreQuestionsLink className="hidden lg:inline-flex" />
           </div>
 
-          {/* Colonne accordéon (~60 %) — lien mobile inclus ici pour éviter une 3e rangée flex */}
+          {/* Colonne accordéon (~60 %) : lien mobile inclus ici pour éviter une 3e rangée flex */}
           <div className="min-w-0 flex-1 lg:pt-1">
             <FaqList items={landingFaq.items} />
             <MoreQuestionsLink className="mt-8 inline-flex lg:hidden" />

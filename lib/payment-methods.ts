@@ -15,6 +15,12 @@ export type PaymentMethod = (typeof pm)[number];
 
 export const paymentMethods: PaymentMethod[] = [...pm];
 
+/**
+ * Les pistes sont dupliquées à l’affichage pour boucler : chaque rangée liste donc
+ * les huit moyens une seule fois, et son premier élément diffère du dernier pour
+ * qu’aucun logo ne se retrouve deux fois de suite à la jointure de la boucle.
+ * Les deux rangées gardent des ordres distincts, sans logo commun à un même rang.
+ */
 export const paymentMarqueeRowA: PaymentMethod[] = [
   pm[0],
   pm[6],
@@ -24,17 +30,15 @@ export const paymentMarqueeRowA: PaymentMethod[] = [
   pm[1],
   pm[4],
   pm[3],
-  pm[0],
 ];
 
 export const paymentMarqueeRowB: PaymentMethod[] = [
-  pm[6],
-  pm[3],
-  pm[0],
-  pm[2],
-  pm[4],
-  pm[7],
   pm[1],
-  pm[5],
+  pm[3],
   pm[6],
+  pm[4],
+  pm[0],
+  pm[7],
+  pm[2],
+  pm[5],
 ];

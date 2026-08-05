@@ -45,10 +45,9 @@ export function SocialProofSection() {
       aria-labelledby="social-proof-heading"
     >
       <div className="mx-auto max-w-content px-4 text-center sm:px-6">
-        <p className="ds-kicker">{landingSocialProof.kicker}</p>
         <h2
           id="social-proof-heading"
-          className="ds-section-title mx-auto mt-4 max-w-3xl leading-snug"
+          className="ds-section-title mx-auto max-w-3xl leading-snug"
         >
           {landingSocialProof.title}
         </h2>
